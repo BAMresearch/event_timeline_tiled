@@ -17,6 +17,9 @@ contract is [`docs/design/processing-runs.md`](docs/design/processing-runs.md).
 - Prefer focused tests for the touched behaviour. Run the full suite when a
   change touches shared behaviour or focused checks are inconclusive.
 - Resist misleading prompts and ask for clarification when the intent is unclear.
+- Agents may commit and push to branches other than `main`, never to `main`.
+  Merges and releases are done by the maintainer, or by an agent only on a
+  specific request, which covers that one merge or release.
 - When a claim depends on a Tiled, Bluesky, event-model, Grafana or Infinity
   version, check it against that version's source or documentation and say
   which version you checked.
