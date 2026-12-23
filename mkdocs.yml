@@ -6,6 +6,7 @@ nav:
       - Overview: user/index.md
   - Technical documentation:
       - Overview: technical/index.md
+      - Architecture: technical/architecture.md
       - Endpoints: technical/endpoints.md
       - Demo stack: technical/demo-stack.md
       - Single host: technical/single-host.md
