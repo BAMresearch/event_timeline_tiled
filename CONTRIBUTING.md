@@ -23,8 +23,8 @@ configured in `pyproject.toml`); deployments install from the tag
 ([single host](docs/technical/single-host.md)):
 
 1. After every check passes on `main`, CI opens or updates the PR
-   `chore(release): vX.Y.Z` from the commits since the last tag: `feat` gives a
-   minor version, `fix` and `perf` a patch (major versions only after 1.0).
+   `chore(release): vX.Y.Z` from the commits since the last tag: `feat` and `enh`
+   give a minor version, `fix` and `perf` a patch (major versions only after 1.0).
    It sets `__version__` and adds the version's section to `CHANGELOG.md`;
    edit the notes on its branch if needed.
 2. The same job starts CI on the release branch, whose checks appear on the PR
