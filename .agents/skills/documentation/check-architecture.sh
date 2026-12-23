@@ -68,7 +68,14 @@ if grep -q '^```mermaid' "$doc"; then
     echo "No npx to check the Mermaid diagrams: keep to plain syntax (no HTML in labels, quote labels with brackets or parentheses)."
   else
     out=$(mktemp -d)
-    if ! npx -y @mermaid-js/mermaid-cli -i "$doc" -o "$out/out.md" </dev/null >"$out/log" 2>&1; then
+    # In CI (Ubuntu 23.10 and later) Chromium cannot use its sandbox; the
+    # document rendered is the repository's own.
+    set --
+    if [ -n "${CI:-}" ]; then
+      printf '{"args": ["--no-sandbox"]}\n' >"$out/puppeteer.json"
+      set -- -p "$out/puppeteer.json"
+    fi
+    if ! npx -y @mermaid-js/mermaid-cli "$@" -i "$doc" -o "$out/out.md" </dev/null >"$out/log" 2>&1; then
       tail -n 20 "$out/log"
       echo "A Mermaid diagram does not parse, or mermaid-cli could not run."
       status=1
