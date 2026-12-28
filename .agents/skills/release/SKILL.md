@@ -27,6 +27,16 @@ description: "Commit messages and releases. Use when writing a commit message, w
   `chore(release): vX.Y.Z` with the new version and changelog section. Its
   notes can be edited on its branch. Merging it tags the release and
   creates the GitHub release.
+- GitHub may refuse the tag that CI pushes with the workflow's own
+  token ("refusing to allow a GitHub App to create or update workflow
+  ... without `workflows` permission"); that token cannot be given the
+  permission. It refused one in agent-baseline after the release run
+  was cancelled and a later merge changed a workflow, so do not let a
+  newer push cancel the runs on `main`. If it happens anyway, the
+  maintainer pushes the tag, and then sees that the GitHub release and
+  any publishing follow: a re-run of a `tag` job that skips an existing
+  tag does neither. agent-baseline has `bin/tag-release.sh` and a
+  `github-release` job on tag pushes for this.
 - Releases are the maintainer's. An agent merges a release pull request,
   or publishes, only on a specific request, which covers that one release.
 - Keep the changelog's `<!-- version list -->` marker.

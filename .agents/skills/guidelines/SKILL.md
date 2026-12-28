@@ -75,6 +75,14 @@ Where each rule comes from is listed in
   plain dataclasses. Mark as required only inputs without a usable
   default. Check every request against the configured limits before
   anything is armed or run.
+- **Command-line tools explain themselves.** Every Python script or tool
+  of ours that is run from the command line, including one without
+  options, explains itself through `--help`, so that anyone can learn to
+  use it by asking: the help states the purpose of the program, and its
+  command-line options and inputs. Use a well-configured `argparse` by
+  default: a description of what the program is for, and help text for
+  every option and input. Use another common CLI package only for a good
+  reason. Vendored third-party code is left as it is.
 
 ## Science in code
 
@@ -146,6 +154,13 @@ Where each rule comes from is listed in
 - Push only to branches other than `main`, unless the `project` skill
   allows more. Merges and releases are the maintainer's; an agent does one
   only on a specific request, which covers that one merge or release.
+- **`main` changes only through pull requests with passing checks**,
+  above all in a repository with releases or users: people depend on
+  `main`, and this keeps it from breaking. The exceptions are a
+  repository still in draft, scratch and analysis repositories, project
+  bundles and knowledge bundles. In the maintainer's repositories a
+  GitHub ruleset enforces it, which the maintainer sets up
+  (`.agents/skills/guidelines/references/protect-main.md`).
 
 ## Keep what you learn
 
